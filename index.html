@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هديتك يا روحي ❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    body {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    * {
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    .handwritten {
+      font-family: 'Aref Ruqaa', serif;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-20px) rotate(5deg);
+      }
+    }
+
+    @keyframes heartbeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    @keyframes rotateDisc {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .heartbeat {
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+
+    .rotating-disc {
+      animation: rotateDisc 8s linear infinite;
+    }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .scroll-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gradient-bg {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #2d1f2f 0%, #1a1218 50%, #2d1f2f 100%);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .romantic-gradient {
+      background: linear-gradient(135deg, #e8b4b8 0%, #d4a5a5 50%, #c9a0a0 100%);
+    }
+
+    .password-screen.hidden {
+      display: none;
+    }
+
+    .main-content.hidden {
+      display: none;
+    }
+
+    /* Custom Slider Styles */
+    #progress-bar {
+      transition: width 0.1s linear;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #e8b4b8;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+
+<body class="h-full gradient-bg text-white overflow-x-hidden">
+
+  <div id="password-screen" class="fixed inset-0 z-50 flex items-center justify-center gradient-bg">
+    <div class="text-center px-6 fade-in-up">
+      <div class="float-animation mb-8 text-pink-300">
+        <svg class="w-20 h-20 mx-auto" fill="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+      </div>
+      <h1 class="handwritten text-4xl md:text-5xl text-pink-200 mb-8">افتحي هديتك يا روحي ❤️</h1>
+      <div class="glass-card rounded-2xl p-8 max-w-sm mx-auto">
+        <input type="password" id="password-input" placeholder="كلمة السر 🔐"
+          class="w-full bg-white/10 border border-pink-300/30 rounded-xl px-6 py-4 text-center text-white mb-4 focus:border-pink-300 transition-all outline-none">
+        <p id="error-message" class="text-red-300 text-sm mb-4 hidden">كلمة السر غلط يا حبيبتي 💔</p>
+        <button id="enter-btn"
+          class="w-full romantic-gradient text-white font-bold py-4 rounded-xl hover:scale-105 active:scale-95 transition-all">
+          دخول 💕 </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="main-content" class="hidden opacity-0 transition-opacity duration-1000">
+
+    <section class="min-h-screen flex flex-col items-center justify-center px-6 py-20 relative">
+      <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-20 right-10 w-4 h-4 bg-pink-300/20 rounded-full"></div>
+        <div class="absolute top-40 left-20 w-6 h-6 bg-pink-200/10 rounded-full"></div>
+        <div class="absolute bottom-40 right-20 w-3 h-3 bg-pink-300/30 rounded-full"></div>
+      </div>
+
+      <div class="text-center max-w-2xl mx-auto">
+        <div class="scroll-reveal mb-8"><span class="text-6xl">💕</span></div>
+        <h2 class="scroll-reveal handwritten text-3xl md:text-4xl text-pink-200 mb-8 leading-relaxed">يا احلى حاجة في
+          حياتي...منوون💕</h2>
+        <p class="scroll-reveal text-xl md:text-2xl text-pink-100/90 leading-loose mb-6"
+          style="transition-delay: 0.2s;">
+          من يوم ما قابلتك وأنا حاسس إن حياتي اتغيرت</p>
+        <p class="scroll-reveal text-xl md:text-2xl text-pink-100/90 leading-loose mb-6"
+          style="transition-delay: 0.4s;">
+          انتي مش بس حبيبتي، انتي أماني وفرحتي</p>
+        <p class="scroll-reveal text-xl md:text-2xl text-pink-100/90 leading-loose mb-6"
+          style="transition-delay: 0.6s;">
+          كل يوم بحبك أكتر من اللي قبله</p>
+        <p class="scroll-reveal text-xl md:text-2xl text-pink-100/90 leading-loose" style="transition-delay: 0.8s;">
+          ومعاك
+          حاسس بأمان ملوش زيه 🤍</p>
+      </div>
+
+      <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <svg class="w-8 h-8 text-pink-300/50" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+      </div>
+    </section>
+
+    <section class="flex items-center justify-center px-6 py-12">
+      <div class="scroll-reveal text-center max-w-md w-full">
+        <p class="text-pink-200 text-2xl mb-8">الأغنية اللي بتفكرني بيكي 🎶</p>
+        <div class="glass-card rounded-3xl p-8 relative overflow-hidden">
+          <div class="w-32 h-32 mx-auto mb-6 rounded-full romantic-gradient flex items-center justify-center shadow-lg"
+            id="music-disc-container">
+            <span class="text-5xl" id="music-emoji">🎵</span>
+          </div>
+          <audio id="main-audio" src="music.mp3"></audio>
+
+          <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+            <div class="w-full bg-gray-700 h-1.5 rounded-full mb-2 cursor-pointer" id="progress-area">
+              <div id="progress-bar" class="bg-pink-400 h-full rounded-full w-0"></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-pink-300/70 mb-4">
+              <span id="current">0:00</span>
+              <span id="duration">0:00</span>
+            </div>
+
+            <div class="flex items-center justify-center gap-8">
+              <button onclick="changeTime(-10)" class="text-pink-200/70 hover:text-white">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.5 11.25l4.5-3.5v7l-4.5-3.5zm-5 0l4.5-3.5v7l-4.5-3.5z" />
+                </svg>
+              </button>
+
+              <button id="play-pause"
+                class="w-16 h-16 rounded-full romantic-gradient flex items-center justify-center shadow-xl hover:scale-110 transition-transform">
+                <svg id="p-icon" class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </button>
+
+              <button onclick="changeTime(10)" class="text-pink-200/70 hover:text-white">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M11.5 11.25l-4.5-3.5v7l4.5-3.5zm5 0l-4.5-3.5v7l4.5-3.5z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="flex items-center justify-center px-6 py-20">
+      <div class="scroll-reveal text-center max-w-md mx-auto">
+        <div class="relative">
+          <div
+            class="w-64 h-64 md:w-80 md:h-80 mx-auto rounded-full overflow-hidden border-4 border-pink-300/30 shadow-2xl shadow-pink-500/20">
+            <img src="img.png" alt="صورتنا الحلوة" class="w-full h-full object-cover">
+          </div>
+          <div
+            class="absolute -bottom-4 -right-4 w-16 h-16 bg-pink-300/20 rounded-full flex items-center justify-center">
+            <span class="text-2xl heartbeat">❤️</span>
+          </div>
+        </div>
+        <p class="handwritten text-2xl text-pink-200 mt-10">احلى صورة في حياتي ❤️</p>
+        <p class="text-pink-300/60 text-sm mt-2">احلى لحظة مع احلى انسانة</p>
+      </div>
+    </section>
+
+    <section class="flex items-center justify-center px-6 py-20">
+      <div class="scroll-reveal text-center max-w-lg mx-auto">
+        <span class="text-5xl mb-6 block">⏰</span>
+        <h3 class="handwritten text-3xl text-pink-200 mb-10">احنا مع بعض بقالنا:</h3>
+        <div class="glass-card rounded-3xl p-8">
+          <div class="grid grid-cols-3 gap-4 mb-6">
+            <div class="counter-number bg-white/5 rounded-2xl p-4">
+              <span id="days" class="handwritten text-4xl md:text-5xl text-pink-100 block">0</span>
+              <span class="text-pink-300/70 text-sm">يوم</span>
+            </div>
+            <div class="counter-number bg-white/5 rounded-2xl p-4">
+              <span id="hours" class="handwritten text-4xl md:text-5xl text-pink-100 block">0</span>
+              <span class="text-pink-300/70 text-sm">ساعة</span>
+            </div>
+            <div class="counter-number bg-white/5 rounded-2xl p-4">
+              <span id="minutes" class="handwritten text-4xl md:text-5xl text-pink-100 block">0</span>
+              <span class="text-pink-300/70 text-sm">دقيقة</span>
+            </div>
+          </div>
+          <p class="text-pink-200/80 text-lg">وكل ثانية بحبك أكتر 💗</p>
+          <div class="mt-8 pt-8 border-t border-pink-300/20">
+            <p class="text-pink-300/70 text-sm mb-2">من أول يوم</p>
+            <p class="handwritten text-2xl text-pink-200">27 نوفمبر 2024</p>
+            <p class="text-pink-300/60 text-sm mt-2">اليوم اللي غير حياتي 🌹</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="flex items-center justify-center px-6 py-20">
+      <div class="scroll-reveal max-w-2xl mx-auto">
+        <div class="glass-card rounded-3xl p-8 md:p-12">
+          <div class="text-center mb-8"><span class="text-4xl">💌</span></div>
+          <div class="handwritten text-xl md:text-2xl text-pink-100 leading-loose text-center space-y-6">
+            <p>يا حبيبتي...</p>
+            <p>من أول يوم شوفتك فيه، عرفت انك مش زي حد تاني. كنتي مختلفة، كان فيك حاجة بتشدني ليك من غير ما افهم ايه.
+            </p>
+            <p>فاكر أول مرة اتكلمنا؟ قلبي كان بيدق بسرعة، وكنت خايف أقول حاجة غلط. بس انتي بضحكتك الحلوة، خليتيني احس
+              براحة معاك.</p>
+            <p>مع كل يوم بيعدي، بكتشف فيك حاجة جديدة بحبها. طيبتك، قوتك، طريقتك لما بتبصيلي... كل حاجة فيك بتخليني متأكد
+              اني لقيت الشخص الصح.</p>
+            <p>بوعدك اني هفضل جنبك، في الحلو وفي الوحش. هفضل السند اللي تعتمدي عليه، والحضن اللي ترجعيله في آخر كل يوم.
+            </p>
+            <p class="text-pink-200 text-2xl md:text-3xl pt-4">بحبك يا روح قلبي 💕</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="flex items-center justify-center px-6 py-20 relative">
+      <div class="scroll-reveal text-center max-w-lg mx-auto">
+        <div class="mb-8"><span class="text-7xl heartbeat inline-block">💖</span></div>
+        <h2 class="handwritten text-3xl md:text-4xl text-pink-200 leading-relaxed mb-6">كل سنة وانتي حبيبتي <br>وكل سنة
+          وأنا جنبك</h2>
+        <p class="text-pink-100/80 text-xl">دايما وأبدا... 🌹</p>
+        <div class="mt-12 flex justify-center gap-4">
+          <span class="text-3xl float-animation" style="animation-delay: 0s;">💕</span>
+          <span class="text-3xl float-animation" style="animation-delay: 0.5s;">💗</span>
+          <span class="text-3xl float-animation" style="animation-delay: 1s;">💖</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="flex items-center justify-center px-6 py-20">
+      <div class="scroll-reveal text-center max-w-lg mx-auto">
+        <p class="text-pink-200 text-2xl mb-12 handwritten">ملحوظة مهمة جدا!! 👇</p>
+        <button id="surprise-btn"
+          class="relative px-8 py-6 rounded-2xl romantic-gradient text-white font-bold text-2xl mb-8 hover:scale-110 transition-transform active:scale-95 shadow-lg shadow-pink-500/30">
+          دوسي هنا كده 😅 </button>
+
+        <div id="surprise-container" class="hidden">
+          <div class="glass-card rounded-3xl p-8 mb-8">
+            <p class="handwritten text-4xl text-pink-200 mb-6">😂😂😂</p>
+            <p class="text-xl text-pink-100 leading-loose mb-4">خدعتك يا حبيبتي! 😆</p>
+            <p class="text-pink-100/80 text-lg leading-relaxed mb-6">بس علشان دوستي على الزرار ده، لازم تعرفي...</p>
+            <p class="handwritten text-3xl text-pink-200 mb-4">انتي احسن حاجة حصلت في حياتي 💕</p>
+            <p class="text-pink-100/80 leading-relaxed">لما بتضحكي، كل الحزن بيروح من قلبي... ودايما آخر حاجة بتفكر فيها
+              قبل ما أنام، انك انتي بتضحكي ليا في اليوم اللي بعده 🥰</p>
+          </div>
+          <button id="close-surprise"
+            class="px-6 py-3 rounded-xl bg-pink-400/20 border border-pink-300 text-pink-200 hover:bg-pink-400/30 transition-all">
+            تمام يا حبيبتي 💋 </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="flex items-center justify-center px-6 py-20 relative overflow-hidden">
+      <div class="absolute w-96 h-96 bg-pink-500/10 rounded-full blur-[120px] -z-10"></div>
+
+      <div class="scroll-reveal text-center max-w-2xl w-full">
+        <h3 class="handwritten text-3xl text-pink-200 mb-12">عندي ليكي رسالة صغيرة.. ✨</h3>
+
+        <div id="letter-container" class="relative cursor-pointer group">
+          <div id="envelope"
+            class="glass-card p-10 rounded-3xl border-2 border-pink-300/20 shadow-2xl transition-all duration-700 hover:scale-105 flex flex-col items-center">
+            <div class="text-6xl mb-6 float-animation">✉️</div>
+            <p class="text-pink-100 text-lg">اضغطي علشان تفتحي الجواب</p>
+            <div class="mt-4 w-12 h-1 px-1 bg-pink-400/30 rounded-full"></div>
+          </div>
+
+          <div id="letter-content"
+            class="hidden opacity-0 glass-card p-8 md:p-12 rounded-3xl border-2 border-pink-200/30 shadow-[0_0_50px_rgba(232,180,184,0.2)] transform scale-95 transition-all duration-1000">
+            <div class="text-right space-y-6">
+              <span class="text-4xl">✍️</span>
+              <h4 class="handwritten text-3xl text-pink-200 border-b border-pink-300/20 pb-4">حبيبتي وأغلى ما عندي..
+              </h4>
+              <div class="handwritten text-xl md:text-2xl text-pink-50 leading-loose">
+                <p>كنت عايز أقولك إن وجودك في حياتي هو أكبر نعمة ربنا رزقني بيها. انتي مش بس حبيبتي، انتي المكان اللي
+                  بهرب فيه من كل الدنيا وبحس فيه إني مطمن.</p>
+                <p>ضحكتك بتخلي أي يوم صعب يمر بسلام، وعينيكي فيها حكايات بتخليني أحبك كل ثانية من أول وجديد.</p>
+                <p>خليكي دايماً جنبي، لأن الدنيا من غيرك ناقصة، ومعاكي كاملة ومستقرة. بحبك جداً ❤️</p>
+              </div>
+              <div class="pt-6 text-left">
+                <p class="handwritten text-2xl text-pink-300 italic">لأبد الآبدين.. مخلصك للأبد ..محمد </p>
+              </div>
+            </div>
+
+            <button onclick="toggleLetter(event)"
+              class="mt-8 text-pink-300/50 hover:text-pink-300 text-sm underline transition-all">إغلاق الرسالة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-10 text-center opacity-30 text-xs">معمول بكل حب ليكي وبس 💕</footer>
+  </div>
+
+  <div id="hearts-container" class="fixed inset-0 pointer-events-none z-40"></div>
+
+  <script>
+    const startDate = new Date('2024-11-27');
+
+    const passwordScreen = document.getElementById('password-screen');
+    const mainContent = document.getElementById('main-content');
+    const passwordInput = document.getElementById('password-input');
+    const enterBtn = document.getElementById('enter-btn');
+    const errorMessage = document.getElementById('error-message');
+
+    // دالة التحقق من كلمة السر
+    function checkPassword() {
+      const password = passwordInput.value;
+      if (password === '552005') { // كلمة السر هنا
+        passwordScreen.classList.add('hidden');
+        setTimeout(() => {
+          passwordScreen.classList.remove('flex');
+          passwordScreen.style.display = 'none';
+          mainContent.classList.remove('hidden');
+          mainContent.style.display = 'block'; // Ensure display block is set
+
+          // تأخير بسيط لتشغيل الأنيميشن
+          setTimeout(() => {
+            mainContent.style.opacity = '1';
+            initScrollReveal();
+            startCounter();
+            createFloatingHearts();
+          }, 100);
+        }, 800);
+      } else {
+        errorMessage.classList.remove('hidden');
+        passwordInput.classList.add('border-red-400');
+        setTimeout(() => {
+          errorMessage.classList.add('hidden');
+          passwordInput.classList.remove('border-red-400');
+        }, 2000);
+      }
+    }
+
+    enterBtn.addEventListener('click', checkPassword);
+    passwordInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') checkPassword();
+    });
+
+    // Scroll reveal animation
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.scroll-reveal').forEach(el => {
+        observer.observe(el);
+      });
+    }
+    const audio = document.getElementById('main-audio');
+    const playBtn = document.getElementById('play-pause');
+    const pIcon = document.getElementById('p-icon');
+    const progBar = document.getElementById('progress-bar');
+    const progArea = document.getElementById('progress-area');
+    const disc = document.getElementById('music-disc-container');
+
+    playBtn.onclick = () => {
+      if(audio.paused) {
+        audio.play();
+        pIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+        disc.classList.add('rotating-disc');
+      } else {
+        audio.pause();
+        pIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        disc.classList.remove('rotating-disc');
+      }
+    };
+
+    audio.ontimeupdate = (e) => {
+      const { duration, currentTime } = e.srcElement;
+      progBar.style.width = `${(currentTime / duration) * 100}%`;
+      document.getElementById('current').innerText = formatTime(currentTime);
+      if(duration) document.getElementById('duration').innerText = formatTime(duration);
+    };
+
+    progArea.onclick = (e) => {
+      audio.currentTime = (e.offsetX / progArea.clientWidth) * audio.duration;
+    };
+
+    function changeTime(val) { audio.currentTime += val; }
+    function formatTime(t) {
+      let m = Math.floor(t / 60);
+      let s = Math.floor(t % 60);
+      return `${m}:${s < 10 ? '0'+s : s}`;
+    }
+    
+
+    // Timer Logic
+    function startCounter() {
+      function updateCounter() {
+        const now = new Date();
+        const diff = now - startDate;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+        document.getElementById('days').textContent = days;
+        document.getElementById('hours').textContent = hours;
+        document.getElementById('minutes').textContent = minutes;
+      }
+
+      updateCounter();
+      setInterval(updateCounter, 60000);
+    }
+
+    // Surprise Button Logic
+    const surpriseBtn = document.getElementById('surprise-btn');
+    const surpriseContainer = document.getElementById('surprise-container');
+    const closeBtn = document.getElementById('close-surprise');
+
+    surpriseBtn.addEventListener('click', () => {
+      surpriseBtn.classList.add('hidden');
+      surpriseContainer.classList.remove('hidden');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      surpriseContainer.classList.add('hidden');
+      surpriseBtn.classList.remove('hidden');
+    });
+
+    // Floating Hearts Animation
+    function createFloatingHearts() {
+      const container = document.getElementById('hearts-container');
+      const hearts = ['💕', '💗', '💖', '❤️', '💘', '💝'];
+
+      setInterval(() => {
+        if (Math.random() > 0.7) {
+          const heart = document.createElement('div');
+          heart.className = 'floating-heart';
+          heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          heart.style.left = Math.random() * 100 + '%';
+          heart.style.bottom = '0';
+          heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+          container.appendChild(heart);
+
+          setTimeout(() => heart.remove(), 4000);
+        }
+      }, 2000);
+    }
+    const envelope = document.getElementById('envelope');
+    const letterContent = document.getElementById('letter-content');
+    const letterContainer = document.getElementById('letter-container');
+
+    envelope.style.cursor = 'pointer';
+    envelope.addEventListener('click', toggleLetter);
+
+    function toggleLetter(e) {
+      e.stopPropagation(); // منع تداخل الضغطات
+
+      if (letterContent.classList.contains('hidden')) {
+        // فتح الرسالة
+        envelope.classList.add('opacity-0', 'scale-50', 'absolute');
+        setTimeout(() => {
+          envelope.classList.add('hidden');
+          letterContent.classList.remove('hidden');
+          setTimeout(() => {
+            letterContent.classList.add('opacity-100', 'scale-100');
+            // حركة قلوب صغيرة عند فتح الجواب
+            for (let i = 0; i < 15; i++) { createMiniHeart(); }
+          }, 50);
+        }, 500);
+      } else {
+        // إغلاق الرسالة
+        letterContent.classList.remove('opacity-100', 'scale-100');
+        setTimeout(() => {
+          letterContent.classList.add('hidden');
+          envelope.classList.remove('hidden', 'absolute');
+          setTimeout(() => {
+            envelope.classList.remove('opacity-0', 'scale-50');
+          }, 50);
+        }, 500);
+      }
+    }
+
+    envelope.addEventListener('click', toggleLetter);
+
+    // دالة قلوب إضافية عند فتح الرسالة
+    function createMiniHeart() {
+      const h = document.createElement('div');
+      h.innerHTML = '❤️';
+      h.className = 'absolute text-pink-400 pointer-events-none z-50';
+      h.style.left = '50%';
+      h.style.top = '50%';
+      h.style.transition = 'all 1.5s ease-out';
+      letterContainer.appendChild(h);
+
+      const moveX = (Math.random() - 0.5) * 400;
+      const moveY = (Math.random() - 0.5) * 400;
+
+      setTimeout(() => {
+        h.style.transform = `translate(${moveX}px, ${moveY}px) scale(0) rotate(${Math.random() * 360}deg)`;
+        h.style.opacity = '0';
+      }, 50);
+      setTimeout(() => h.remove(), 1500);
+    }
+
+  </script>
+</body>
+
+
+
+</html>
